@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "format": "source<TAB>document_id<TAB>sentence_id<TAB>token_count<TAB>tokens",
+  "normalization": "Unicode NFC",
+  "min_tokens": 2,
+  "max_tokens": 80,
+  "dedupe_backend": "sqlite",
+  "sources": [
+    {
+      "source": "epub",
+      "documents": 13,
+      "source_bytes": 7022629,
+      "emitted_sentences": 159068,
+      "emitted_tokens": 1472288,
+      "skipped_short_sentences": 13740,
+      "skipped_long_sentence_chunks": 89,
+      "duplicate_sentences": 4449
+    },
+    {
+      "source": "wiki",
+      "documents": 169736,
+      "source_bytes": 1175309976,
+      "emitted_sentences": 4297804,
+      "emitted_tokens": 54560642,
+      "skipped_short_sentences": 1344532,
+      "skipped_long_sentence_chunks": 1519,
+      "duplicate_sentences": 672407
+    },
+    {
+      "source": "news",
+      "documents": 408471,
+      "source_bytes": 2233521818,
+      "emitted_sentences": 8887488,
+      "emitted_tokens": 105605338,
+      "skipped_short_sentences": 339037,
+      "skipped_long_sentence_chunks": 4814,
+      "duplicate_sentences": 755285
+    }
+  ],
+  "paths": {
+    "sentences": "sentences/{source}.tsv.gz",
+    "documents": "documents.tsv.gz"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "corpus_dir": "data/autosuggest/corpus",
+  "output": "data/autosuggest/models/neural/vocab.tsv",
+  "vocab_size": 32768,
+  "requested_vocab_size": 32768,
+  "min_frequency": 3,
+  "unique_tokens": 1928233,
+  "total_tokens": 161638268,
+  "covered_tokens": 148611832,
+  "coverage": 0.919409950618872,
+  "source_rows": {
+    "epub": 159068,
+    "news": 8887488,
+    "wiki": 4297804
+  },
+  "source_tokens": {
+    "epub": 1472288,
+    "news": 105605338,
+    "wiki": 54560642
+  }
+}
