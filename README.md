@@ -9,8 +9,8 @@ This repository is intended to be mounted directly at:
 data/autosuggest
 ```
 
-It contains no source code. Corpus building, vocabulary building, training,
-export, playground, and runtime code live in `obadh_engine`.
+It contains no source code. Corpus extraction, vocabulary building, model
+artifact generation, playground code, and runtime code live in `obadh_engine`.
 
 ## Contents
 
@@ -23,9 +23,9 @@ corpus/
     news.tsv.gz
     wiki.tsv.gz
 models/
-  neural/
-    autosuggest.onnx
-    autosuggest.manifest.json
+  ngram/
+    autosuggest-ngram.bin
+    autosuggest-ngram.manifest.json
     vocab.tsv
     vocab.manifest.json
 ```
@@ -54,32 +54,34 @@ The corpus is sentence-order Bengali text, not a word-frequency lexicon.
 Admission keeps Bangla token sequences, rejects Assamese-only letters and
 malformed shaping artifacts, normalizes to NFC, and drops very short fragments.
 
-## Model
+## Runtime Artifact
 
-`models/neural/autosuggest.onnx` is the current browser/runtime snapshot.
+`models/ngram/autosuggest-ngram.bin` is the current browser/runtime snapshot.
+It is a fixed-width binary next-word candidate generator designed for mmap on
+native targets and byte-buffer loading in WASM.
 
 | Item | Value |
 | --- | --- |
-| family | compact fixed-context Transformer |
+| family | bounded n-gram LM |
 | task | next Bengali word prediction |
-| context | newest `16` committed Bengali tokens |
+| context | newest `2` committed Bengali tokens |
 | vocabulary | `32,768` tokens |
 | token coverage | `91.94%` |
-| embedding dim | `192` |
-| layers / heads | `2` / `4` |
-| FFN dim | `512` |
-| export | ONNX opset `17` |
+| unigram fallback | top `4,096` tokens |
+| bigram rows | `32,266` |
+| trigram rows | `338,823` |
+| candidate rows | `732,738` |
+| artifact bytes | `15,998,954` |
+| native mean lookup | `~0.27 us` |
 
-Baseline sampled evaluation for this artifact:
+Replay evaluation for this mobile profile:
 
 | Metric | Value |
 | --- | ---: |
-| loss | `6.1471` |
-| perplexity | `467.38` |
-| top-1 | `15.39%` |
-| top-3 | `24.79%` |
-| top-5 | `29.68%` |
+| top-1 | `12.04%` |
+| top-3 | `20.48%` |
+| top-5 | `23.65%` |
+| top-10 | `25.42%` |
 
-These metrics describe the checked-in v1 runtime artifact. They are useful for
-reproducibility and regression checks, but they are not product-quality
-autosuggest accuracy.
+Replay metrics are measured on corpus rows also used for counting. Treat them
+as profile-comparison and regression signals, not held-out product accuracy.

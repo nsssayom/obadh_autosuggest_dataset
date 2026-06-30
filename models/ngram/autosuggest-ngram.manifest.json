@@ -1,0 +1,34 @@
+{
+  "artifact": "obadh-autosuggest-ngram",
+  "version": 1,
+  "format": "bounded trigram/bigram/unigram binary",
+  "runtime_role": "next-word candidate generation",
+  "profile": "mobile",
+  "corpus_manifest": "data/autosuggest/corpus/manifest.json",
+  "vocab_manifest": "data/autosuggest/models/ngram/vocab.manifest.json",
+  "vocab_size": 32768,
+  "unigram_count": 4096,
+  "bigram_rows": 32266,
+  "trigram_rows": 338823,
+  "candidate_rows": 732738,
+  "max_candidates_per_prefix": 4,
+  "min_count": 10,
+  "artifact_bytes": 15998954,
+  "native_benchmark": {
+    "artifact_bytes": 15998954,
+    "iterations": 200000,
+    "top_k": 5,
+    "load_ms": 0.041417,
+    "mean_us": 0.273796875
+  },
+  "evaluation_note": "Replay metrics are profile-comparison signals, not held-out product accuracy.",
+  "replay_eval": {
+    "eligible_targets": 196946,
+    "skipped_unknown_targets": 23621,
+    "top1": 0.12040356239781463,
+    "top3": 0.20476171133204024,
+    "top5": 0.23646075574015213,
+    "top10": 0.254206736872036,
+    "mrr": 0.16708327631181147
+  }
+}

@@ -1,6 +1,6 @@
 {
   "corpus_dir": "data/autosuggest/corpus",
-  "output": "data/autosuggest/models/neural/vocab.tsv",
+  "output": "data/autosuggest/models/ngram/vocab.tsv",
   "vocab_size": 32768,
   "requested_vocab_size": 32768,
   "min_frequency": 3,
