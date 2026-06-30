@@ -70,9 +70,10 @@ native targets and byte-buffer loading in WASM.
 | unigram fallback | top `4,096` tokens |
 | bigram rows | `32,266` |
 | trigram rows | `338,823` |
-| candidate rows | `732,738` |
-| artifact bytes | `15,998,954` |
-| native mean lookup | `~0.27 us` |
+| candidate rows | `798,834` |
+| max candidates per context | `5` |
+| artifact bytes | `16,792,106` |
+| native context lookup | `~0.10 us` |
 
 Replay evaluation for this mobile profile:
 
@@ -80,8 +81,36 @@ Replay evaluation for this mobile profile:
 | --- | ---: |
 | top-1 | `12.04%` |
 | top-3 | `20.48%` |
-| top-5 | `23.65%` |
-| top-10 | `25.42%` |
+| top-5 | `24.84%` |
+| top-10 | `26.96%` |
 
 Replay metrics are measured on corpus rows also used for counting. Treat them
 as profile-comparison and regression signals, not held-out product accuracy.
+
+Held-out profile probe, trained on the first `100,000` sentences per source and
+evaluated on the next `25,000` sentences per source:
+
+| Profile | Held-out top-5 | Held-out top-10 |
+| --- | ---: | ---: |
+| c4 count/backoff | `16.46%` | `18.75%` |
+| c5 count/backoff | `17.23%` | `19.57%` |
+| c6 count/backoff | `17.23%` | `20.28%` |
+| c8 count/backoff | `17.23%` | `21.30%` |
+| c5 smoothed score | `17.14%` | `19.56%` |
+| c5 stupid-backoff score | `17.22%` | `19.57%` |
+| c5 count/backoff, min-count 20 | `15.01%` | `17.41%` |
+
+The checked-in artifact uses c5 because the current playground exposes a
+five-candidate band. Wider profiles help deeper candidate lists, smoothed and
+stupid-backoff score merging did not improve the visible top-5 band, and
+raising `min-count` removed too much useful context.
+
+Runtime benchmark note:
+
+| Mode | Mean lookup |
+| --- | ---: |
+| committed `AutosuggestContext` | `0.102 us` |
+| parse text on each call | `0.247 us` |
+
+Keyboard integrations should use the context path and keep the candidate output
+buffer caller-owned and reusable.

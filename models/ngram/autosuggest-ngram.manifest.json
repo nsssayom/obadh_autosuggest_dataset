@@ -10,16 +10,18 @@
   "unigram_count": 4096,
   "bigram_rows": 32266,
   "trigram_rows": 338823,
-  "candidate_rows": 732738,
-  "max_candidates_per_prefix": 4,
+  "candidate_rows": 798834,
+  "max_candidates_per_prefix": 5,
   "min_count": 10,
-  "artifact_bytes": 15998954,
+  "score": "raw_count_backoff",
+  "artifact_bytes": 16792106,
   "native_benchmark": {
-    "artifact_bytes": 15998954,
-    "iterations": 200000,
+    "artifact_bytes": 16792106,
+    "iterations": 1000000,
     "top_k": 5,
-    "load_ms": 0.041417,
-    "mean_us": 0.273796875
+    "load_ms": 0.034833,
+    "text_mean_us": 0.246843958,
+    "context_mean_us": 0.101663583
   },
   "evaluation_note": "Replay metrics are profile-comparison signals, not held-out product accuracy.",
   "replay_eval": {
@@ -27,8 +29,8 @@
     "skipped_unknown_targets": 23621,
     "top1": 0.12040356239781463,
     "top3": 0.20476171133204024,
-    "top5": 0.23646075574015213,
-    "top10": 0.254206736872036,
-    "mrr": 0.16708327631181147
+    "top5": 0.24841327064271423,
+    "top10": 0.2695662770505621,
+    "mrr": 0.16996024532709433
   }
 }
