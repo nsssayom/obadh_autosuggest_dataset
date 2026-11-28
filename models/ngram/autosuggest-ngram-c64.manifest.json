@@ -58,8 +58,14 @@
   "trigram_rows": 583487,
   "fourgram_rows": 158112,
   "candidate_rows": 2268546,
-  "artifact_bytes": 32621484,
-  "artifact_fingerprint": "496c4978e982e26d",
+  "legacy_vocab_prefixes": [
+    {
+      "tokens": 32768,
+      "vocab_fingerprint": 2607434018
+    }
+  ],
+  "artifact_bytes": 32621496,
+  "artifact_fingerprint": "952995078c1319ca",
   "output": "data/autosuggest/models/ngram/autosuggest-ngram-c64.bin",
   "builder": "tools/autosuggest/build_interpolated_ngram.py",
   "command": "python3 -m tools.autosuggest.build_interpolated_ngram --corpus-dir data/autosuggest/corpus --base-vocab data/autosuggest/models/ngram/vocab.tsv --exclude-hashes data/autosuggest/corpus/benchmark-exclusions.txt --source-weight banglatlit=10 --source-weight tatoeba=10 --source-weight youtube=10 --vocab-extension-sources banglatlit,tatoeba,youtube --output data/autosuggest/models/ngram/autosuggest-ngram-c64.bin"

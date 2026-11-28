@@ -96,7 +96,9 @@ V4 support it is an interpolated artifact built by
 modified Kneser-Ney cost and each context row the cost of backing off from it,
 so the runtime ranks all orders on one probability scale. Its vocabulary is
 `vocab.tsv` plus 4,028 colloquial words appended at IDs `32768..`, written to
-`autosuggest-ngram-c64.vocab.tsv`; existing IDs are unchanged.
+`autosuggest-ngram-c64.vocab.tsv`; existing IDs are unchanged. The header
+lists that base vocab as a legacy prefix, so personal snapshots saved against
+the V3 artifact import unchanged and are re-stamped with the V4 fingerprint.
 
 | Item | c16 (V3, browser) | c64 (V4, native) |
 | --- | --- | --- |
@@ -108,8 +110,9 @@ so the runtime ranks all orders on one probability scale. Its vocabulary is
 | max candidates per context | `16` | `32` |
 | candidate record | `8` bytes, u32 token + u32 count | `8` bytes, u16 token + u16 cost + u32 count |
 | score | raw count, longest row first | interpolated modified Kneser-Ney, per-document capped counts |
-| artifact bytes | `25,195,978` | `32,621,484` |
-| artifact fingerprint | | `496c4978e982e26d` |
+| artifact bytes | `25,195,978` | `32,621,496` |
+| artifact fingerprint | | `952995078c1319ca` |
+| accepted legacy snapshot vocab | | first `32,768` tokens, fingerprint `2607434018` (V3 vocab) |
 
 The c64 build drops corpus sentences sharing a 5-gram with the romanization
 benchmark (`65,793` sentences), weights the colloquial sources 10x, counts an
