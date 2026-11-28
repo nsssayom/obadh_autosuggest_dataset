@@ -35,10 +35,48 @@
       "skipped_short_sentences": 339037,
       "skipped_long_sentence_chunks": 4814,
       "duplicate_sentences": 755285
+    },
+    {
+      "source": "banglatlit",
+      "documents": 41132,
+      "emitted_sentences": 56717,
+      "emitted_tokens": 425532,
+      "license": "MIT",
+      "copyright": "Copyright (c) 2024 Aplycaebous",
+      "url": "https://github.com/farhanishmam/BanglaTLit",
+      "input": "data/BanglaTLit_train.csv at f780fcdd5176ddfe6364ffe7948acb6a1c2ea58e, column text_bengali, train split only",
+      "importer": "tools/autosuggest/import_colloquial.py --kind banglatlit"
+    },
+    {
+      "source": "tatoeba",
+      "documents": 15641,
+      "emitted_sentences": 15711,
+      "emitted_tokens": 103925,
+      "license": "CC BY 2.0 FR",
+      "copyright": "Tatoeba contributors",
+      "url": "https://downloads.tatoeba.org/exports/per_language/ben/ben_sentences.tsv.bz2",
+      "input": "export dated 2026-11-21",
+      "importer": "tools/autosuggest/import_colloquial.py --kind tatoeba"
+    },
+    {
+      "source": "youtube",
+      "documents": 10104,
+      "emitted_sentences": 16069,
+      "emitted_tokens": 133890,
+      "license": "CC BY 4.0",
+      "copyright": "Salim Sazzed, Bengali YouTube drama comments (W-NUT 2020)",
+      "url": "https://data.mendeley.com/datasets/p6zc7krs37/4",
+      "input": "positive and negative comment files, version 4",
+      "importer": "tools/autosuggest/import_colloquial.py --kind lines"
     }
   ],
   "paths": {
     "sentences": "sentences/{source}.tsv.gz",
     "documents": "documents.tsv.gz"
+  },
+  "benchmark_exclusions": {
+    "path": "benchmark-exclusions.txt",
+    "builder": "tools/autosuggest/build_benchmark_exclusions.py",
+    "note": "64-bit hashes of 5-grams (with a leading <bos>) of the romanization benchmark's Dakshina and BanglaTLit dev/test sentences; no benchmark text is stored"
   }
 }
